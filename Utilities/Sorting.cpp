@@ -14,7 +14,7 @@ bool Sorting::comesBefore(const pair<int, string>& a, const pair<int, string>& b
         double valA = strtod(a.second.c_str(), &endA);
         double valB = strtod(b.second.c_str(), &endB);
 
-        if (endA != a.second.c_str() && *endA == '\0' && endB != b.second.c_str() && *endB == '0') {
+        if (endA != a.second.c_str() && *endA == '\0' && endB != b.second.c_str() && *endB == '\0') {
             if (valA < valB)
                 cmp = -1;
             else if (valA > valB)

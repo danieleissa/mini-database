@@ -117,6 +117,8 @@ AVLNode* AVLTree::insertNode(AVLNode* node, const string& key, int row) {
         node->right = rotateRight(node->right);
         return rotateLeft(node);
     }
+
+    return node;
 }
 
 AVLNode* AVLTree::removeNode(AVLNode* node, const string& key, int row) {
