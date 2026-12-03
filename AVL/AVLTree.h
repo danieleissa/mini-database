@@ -39,18 +39,34 @@ class AVLTree {
         AVLNode* rotateLeft(AVLNode* x);
 
         AVLNode* insertNode(AVLNode* node, const string& key, int row);
+        AVLNode* removeNode(AVLNode* node, const string& key, int row);
+        AVLNode* minValueNode(AVLNode* node) const;
         void destroyTree(AVLNode* node);
+
+        void rangeHelper(AVLNode* node, const string& low, const string& high, vector<int>& result) const;
+        void inOrderHelper(AVLNode* node, bool ascending, vector<int>& result) const;
+        void topKHelper(AVLNode* node, int k, bool highest, vector<int>& result) const;
+        void printTreeHelper(AVLNode* node, const string& prefix, bool isLeft) const;
 
     public:
         AVLTree(bool numericField = false);
         ~AVLTree();
 
         void insert(const string& key, int row);
+        void remove(const string& key, int row);
         void clear();
+
+        vector<int> findExact(const string& key) const;
+        vector<int> findRange(const string& low, const string& high) const;
+        vector<int> getSorted(bool ascending) const;
+        vector<int> getTopK(int k, bool highest) const;
+        vector<int> getMin() const;
+        vector<int> getMax() const;
 
         int getHeight() const;
         int getNodeCount() const;
         int getTotalRows() const;
+        void printTree() const;
 };
 
 #endif
