@@ -135,3 +135,53 @@ void HashIndex::clear()
     numDeleted = 0;
     numRows = 0;
 }
+
+std::vector<int> HashIndex::findExact(const std::string &key) const
+{
+    std::vector<int> result;
+    int pos = findSlot(key);
+    if (pos != -1)
+    {
+        result = table[pos].rows;
+    }
+    return result;
+}
+
+std::vector<int> HashIndex::findRange(const std::string &low, const std::string &high) const
+{
+    std::vector<int> result;
+    return result;
+}
+
+std::vector<int> HashIndex::getSorted(bool ascending) const
+{
+    std::vector<int> result;
+    return result;
+}
+
+std::vector<int> HashIndex::getTopK(int k, bool highest) const
+{
+    std::vector<int> result;
+    return result;
+}
+
+bool HashIndex::supportsRange() const
+{
+    return false;
+}
+
+bool HashIndex::supportsOrder() const
+{
+    return false;
+}
+
+std::string HashIndex::getTypeName() const
+{
+    return "hash";
+}
+
+int HashIndex::getSize() const
+{
+    return numRows;
+}
+
