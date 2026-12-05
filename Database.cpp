@@ -1,5 +1,6 @@
 #include "Database.h"
 
+#include "AVL/AVLIndex.h"
 #include <algorithm>
 #include <cctype>
 #include <fstream>
@@ -118,7 +119,6 @@ bool Database::loadFromFile(string filename, string& errorMsg) {
         return false;
     }
 
-    // Auto-detect delimiter ('|' or ',' or '\t')
     if (headerLine.find('|') != string::npos) {
         delimiter = '|';
     } else if (headerLine.find('\t') != string::npos) {
@@ -133,7 +133,6 @@ bool Database::loadFromFile(string filename, string& errorMsg) {
         return false;
     }
 
-    // Check if the first line is a data row (starts with numeric ID) or a header row
     double firstIdCheck = 0;
     bool hasHeader = !parseNumber(firstParts[0], firstIdCheck);
 
@@ -145,7 +144,6 @@ bool Database::loadFromFile(string filename, string& errorMsg) {
             schema.push_back(f);
         }
     } else {
-        // No header row: assign clean default field names (6-field football dataset or generic)
         string defaults6[6] = {"id", "name", "club", "position", "age", "goals"};
         for (int i = 0; i < (int)firstParts.size(); i++) {
             FieldInfo f;
@@ -177,10 +175,9 @@ bool Database::loadFromFile(string filename, string& errorMsg) {
 
         vector<string> vals = splitLine(line, delimiter);
         if ((int)vals.size() != (int)schema.size()) {
-            continue; // Skip malformed rows
+            continue;
         }
 
-        // Detect which columns are numeric using the first valid data row (skip ID col 0)
         if (firstRow) {
             for (int i = 1; i < (int)schema.size(); i++) {
                 double dummy = 0;
@@ -191,7 +188,6 @@ bool Database::loadFromFile(string filename, string& errorMsg) {
             firstRow = false;
         }
 
-        // Enforce unique ID when loading
         if (findRecordIndexById(vals[0]) != -1) {
             continue;
         }
@@ -203,6 +199,7 @@ bool Database::loadFromFile(string filename, string& errorMsg) {
     }
 
     inFile.close();
+    rebuildAllIndexes();
     return true;
 }
 
@@ -314,8 +311,16 @@ bool Database::addRecord(const vector<string>& values, string& message) {
     Record rec;
     rec.id = newId;
     rec.values = values;
+    int newRow = (int)records.size();
     records.push_back(rec);
     unsavedChanges = true;
+
+    for (int col = 0; col < (int)schema.size(); col++) {
+        string canonical = toLower(schema[col].name);
+        if (indexManager.hasIndex(canonical)) {
+            indexManager.addValue(canonical, normalizeKey(col, rec.values[col]), newRow);
+        }
+    }
 
     message = "Added record with ID '" + newId + "'.";
     return true;
@@ -341,7 +346,6 @@ bool Database::updateRecord(string id, string fieldName, string newValue, string
         return false;
     }
 
-    // If updating the ID column, make sure the new ID is still unique
     if (fieldIdx == 0) {
         int existing = findRecordIndexById(newValue);
         if (existing != -1 && existing != recIdx) {
@@ -359,8 +363,17 @@ bool Database::updateRecord(string id, string fieldName, string newValue, string
         }
     }
 
+    string canonical = toLower(schema[fieldIdx].name);
+    string oldKey = normalizeKey(fieldIdx, records[recIdx].values[fieldIdx]);
+    string newKey = normalizeKey(fieldIdx, newValue);
+
     records[recIdx].values[fieldIdx] = newValue;
     unsavedChanges = true;
+
+    if (indexManager.hasIndex(canonical)) {
+        indexManager.updateValue(canonical, oldKey, newKey, recIdx);
+    }
+
     message = "Updated '" + schema[fieldIdx].name + "' for record '" + records[recIdx].id + "'.";
     return true;
 }
@@ -376,6 +389,9 @@ bool Database::deleteRecord(string id, string& message) {
     string removedId = records[recIdx].id;
     records.erase(records.begin() + recIdx);
     unsavedChanges = true;
+
+    rebuildAllIndexes();
+
     message = "Deleted record '" + removedId + "'.";
     return true;
 }
@@ -418,6 +434,21 @@ vector<Record> Database::queryExact(string fieldName, string targetValue, string
         return result;
     }
 
+    string canonical = toLower(schema[fieldIdx].name);
+    Index* idx = indexManager.getIndex(canonical);
+    if (idx != nullptr) {
+        cout << "  [Search method: " << idx->getTypeName() << " index on '"
+             << schema[fieldIdx].name << "']\n";
+        vector<int> rows = idx->findExact(normalizeKey(fieldIdx, targetValue));
+        for (int i = 0; i < (int)rows.size(); i++) {
+            if (rows[i] >= 0 && rows[i] < (int)records.size()) {
+                result.push_back(records[rows[i]]);
+            }
+        }
+        return result;
+    }
+
+    cout << "  [Search method: Full table scan]\n";
     for (int i = 0; i < (int)records.size(); i++) {
         if (matchesCondition(records[i], fieldIdx, "=", targetValue)) {
             result.push_back(records[i]);
@@ -443,6 +474,24 @@ vector<Record> Database::queryRange(string fieldName, double minVal, double maxV
         return result;
     }
 
+    string canonical = toLower(schema[fieldIdx].name);
+    Index* idx = indexManager.getIndex(canonical);
+    if (idx != nullptr && idx->supportsRange()) {
+        cout << "  [Search method: " << idx->getTypeName() << " index range search on '"
+             << schema[fieldIdx].name << "']\n";
+        ostringstream lowStream, highStream;
+        lowStream << minVal;
+        highStream << maxVal;
+        vector<int> rows = idx->findRange(lowStream.str(), highStream.str());
+        for (int i = 0; i < (int)rows.size(); i++) {
+            if (rows[i] >= 0 && rows[i] < (int)records.size()) {
+                result.push_back(records[rows[i]]);
+            }
+        }
+        return result;
+    }
+
+    cout << "  [Search method: Full table scan]\n";
     for (int i = 0; i < (int)records.size(); i++) {
         double val = 0;
         if (parseNumber(records[i].values[fieldIdx], val)) {
@@ -456,17 +505,31 @@ vector<Record> Database::queryRange(string fieldName, double minVal, double maxV
 
 // F7: All records sorted by a field (ascending or descending) using simple insertion sort
 vector<Record> Database::querySorted(string fieldName, bool ascending, string& errorMsg) const {
-    vector<Record> result = records;
+    vector<Record> result;
     int fieldIdx = getFieldIndex(fieldName);
     if (fieldIdx == -1) {
         errorMsg = "Unknown field '" + fieldName + "'.";
-        result.clear();
         return result;
     }
 
+    string canonical = toLower(schema[fieldIdx].name);
+    Index* idx = indexManager.getIndex(canonical);
+    if (idx != nullptr && idx->supportsOrder()) {
+        cout << "  [Search method: " << idx->getTypeName() << " index ordered traversal on '"
+             << schema[fieldIdx].name << "']\n";
+        vector<int> rows = idx->getSorted(ascending);
+        for (int i = 0; i < (int)rows.size(); i++) {
+            if (rows[i] >= 0 && rows[i] < (int)records.size()) {
+                result.push_back(records[rows[i]]);
+            }
+        }
+        return result;
+    }
+
+    cout << "  [Search method: Full table scan + insertion sort]\n";
+    result = records;
     bool numeric = schema[fieldIdx].isNumeric;
 
-    // Simple CS2 comparison loop (insertion sort)
     for (int i = 1; i < (int)result.size(); i++) {
         Record key = result[i];
         int j = i - 1;
@@ -502,6 +565,27 @@ vector<Record> Database::queryTopK(int k, string fieldName, bool highest, string
     if (k < 1) {
         errorMsg = "k must be at least 1.";
         return {};
+    }
+
+    int fieldIdx = getFieldIndex(fieldName);
+    if (fieldIdx == -1) {
+        errorMsg = "Unknown field '" + fieldName + "'.";
+        return {};
+    }
+
+    string canonical = toLower(schema[fieldIdx].name);
+    Index* idx = indexManager.getIndex(canonical);
+    if (idx != nullptr && idx->supportsOrder()) {
+        cout << "  [Search method: " << idx->getTypeName() << " index top-K traversal on '"
+             << schema[fieldIdx].name << "']\n";
+        vector<int> rows = idx->getTopK(k, highest);
+        vector<Record> result;
+        for (int i = 0; i < (int)rows.size(); i++) {
+            if (rows[i] >= 0 && rows[i] < (int)records.size()) {
+                result.push_back(records[rows[i]]);
+            }
+        }
+        return result;
     }
 
     vector<Record> sorted = querySorted(fieldName, !highest, errorMsg);
@@ -547,6 +631,38 @@ vector<Record> Database::queryTwoConditions(string field1, string op1, string va
         return result;
     }
 
+    string canon1 = toLower(schema[idx1].name);
+    string canon2 = toLower(schema[idx2].name);
+    Index* index1 = (op1 == "=") ? indexManager.getIndex(canon1) : nullptr;
+    Index* index2 = (op2 == "=") ? indexManager.getIndex(canon2) : nullptr;
+
+    if (index1 != nullptr) {
+        cout << "  [Search method: " << index1->getTypeName() << " index on '"
+             << schema[idx1].name << "' + filter on '" << schema[idx2].name << "']\n";
+        vector<int> candidates = index1->findExact(normalizeKey(idx1, val1));
+        for (int i = 0; i < (int)candidates.size(); i++) {
+            int r = candidates[i];
+            if (r >= 0 && r < (int)records.size() && matchesCondition(records[r], idx2, op2, val2)) {
+                result.push_back(records[r]);
+            }
+        }
+        return result;
+    }
+
+    if (index2 != nullptr) {
+        cout << "  [Search method: " << index2->getTypeName() << " index on '"
+             << schema[idx2].name << "' + filter on '" << schema[idx1].name << "']\n";
+        vector<int> candidates = index2->findExact(normalizeKey(idx2, val2));
+        for (int i = 0; i < (int)candidates.size(); i++) {
+            int r = candidates[i];
+            if (r >= 0 && r < (int)records.size() && matchesCondition(records[r], idx1, op1, val1)) {
+                result.push_back(records[r]);
+            }
+        }
+        return result;
+    }
+
+    cout << "  [Search method: Full table scan]\n";
     for (int i = 0; i < (int)records.size(); i++) {
         if (matchesCondition(records[i], idx1, op1, val1) &&
             matchesCondition(records[i], idx2, op2, val2)) {
@@ -586,6 +702,30 @@ bool Database::queryStats(string targetField, bool hasCondition,
 
     outCount = 0;
     double sum = 0.0;
+
+    if (hasCondition && condOp == "=") {
+        string canonCond = toLower(schema[condIdx].name);
+        Index* idx = indexManager.getIndex(canonCond);
+        if (idx != nullptr) {
+            cout << "  [Search method: " << idx->getTypeName() << " index on '"
+                 << schema[condIdx].name << "']\n";
+            vector<int> rows = idx->findExact(normalizeKey(condIdx, condVal));
+            for (int i = 0; i < (int)rows.size(); i++) {
+                int r = rows[i];
+                if (r >= 0 && r < (int)records.size()) {
+                    double val = 0;
+                    if (parseNumber(records[r].values[targetIdx], val)) {
+                        sum += val;
+                        outCount++;
+                    }
+                }
+            }
+            outAverage = (outCount > 0) ? (sum / outCount) : 0.0;
+            return true;
+        }
+    }
+
+    cout << "  [Search method: Full table scan]\n";
     for (int i = 0; i < (int)records.size(); i++) {
         if (!hasCondition || matchesCondition(records[i], condIdx, condOp, condVal)) {
             double val = 0;
@@ -653,4 +793,157 @@ void Database::printRecordsTable(const vector<Record>& list) const {
         cout << "\n";
     }
     cout << "  Total: " << list.size() << " record(s)\n";
+}
+
+
+string Database::normalizeKey(int fieldIdx, const string& rawVal) const {
+    string trimmed = trim(rawVal);
+    if (fieldIdx >= 0 && fieldIdx < (int)schema.size() && schema[fieldIdx].isNumeric) {
+        return trimmed;
+    }
+    return toLower(trimmed);
+}
+
+void Database::rebuildAllIndexes() {
+    indexManager.clearAll();
+    int count = indexManager.getIndexCount();
+    for (int idx = 0; idx < count; idx++) {
+        string canonicalField = indexManager.getFieldAt(idx);
+        int col = getFieldIndex(canonicalField);
+        if (col == -1) continue;
+        for (int row = 0; row < (int)records.size(); row++) {
+            indexManager.addValue(canonicalField, normalizeKey(col, records[row].values[col]), row);
+        }
+    }
+}
+
+bool Database::createIndex(string fieldName, string kind, string& message) {
+    int fieldIdx = getFieldIndex(fieldName);
+    if (fieldIdx == -1) {
+        message = "Unknown field '" + fieldName + "'.";
+        return false;
+    }
+    string canonical = toLower(schema[fieldIdx].name);
+    string lowerKind = toLower(trim(kind));
+    if (lowerKind != "hash" && lowerKind != "avl") {
+        message = "Index type must be HASH or AVL.";
+        return false;
+    }
+    if (indexManager.hasIndex(canonical)) {
+        message = "An index already exists on field '" + schema[fieldIdx].name + "'.";
+        return false;
+    }
+    if (!indexManager.createIndex(canonical, lowerKind, schema[fieldIdx].isNumeric)) {
+        message = "Failed to create index on '" + schema[fieldIdx].name + "'.";
+        return false;
+    }
+    for (int row = 0; row < (int)records.size(); row++) {
+        indexManager.addValue(canonical, normalizeKey(fieldIdx, records[row].values[fieldIdx]), row);
+    }
+    message = "Created " + lowerKind + " index on field '" + schema[fieldIdx].name +
+              "' (" + to_string(records.size()) + " records indexed).";
+    return true;
+}
+
+bool Database::dropIndex(string fieldName, string& message) {
+    int fieldIdx = getFieldIndex(fieldName);
+    if (fieldIdx == -1) {
+        message = "Unknown field '" + fieldName + "'.";
+        return false;
+    }
+    string canonical = toLower(schema[fieldIdx].name);
+    if (!indexManager.removeIndex(canonical)) {
+        message = "No active index exists on field '" + schema[fieldIdx].name + "'.";
+        return false;
+    }
+    message = "Removed index on field '" + schema[fieldIdx].name + "'.";
+    return true;
+}
+
+void Database::printIndexesStatus() const {
+    int count = indexManager.getIndexCount();
+    if (count == 0) {
+        cout << "  No active indexes. Use: CREATE INDEX <field> <HASH|AVL>\n";
+        return;
+    }
+    cout << "\nActive Indexes (" << count << "):\n";
+    for (int i = 0; i < count; i++) {
+        string field = indexManager.getFieldAt(i);
+        Index* idx = indexManager.getIndex(field);
+        if (idx == nullptr) continue;
+        cout << "  - " << field << " (" << idx->getTypeName()
+             << ", indexed rows: " << idx->getSize() << ")\n";
+    }
+}
+
+bool Database::inspectIndex(string fieldName, string& errorMsg) const {
+    int fieldIdx = getFieldIndex(fieldName);
+    if (fieldIdx == -1) {
+        errorMsg = "Unknown field '" + fieldName + "'.";
+        return false;
+    }
+    Index* idx = indexManager.getIndex(toLower(schema[fieldIdx].name));
+    if (idx == nullptr) {
+        errorMsg = "No active index on field '" + schema[fieldIdx].name + "'.";
+        return false;
+    }
+    AVLIndex* avl = dynamic_cast<AVLIndex*>(idx);
+    if (avl == nullptr) {
+        cout << "  Hash index on '" << schema[fieldIdx].name << "' (entries: " << idx->getSize() << ").\n";
+        return true;
+    }
+    avl->printTree();
+    return true;
+}
+
+vector<Record> Database::queryMinMax(string fieldName, bool getMax, string& errorMsg) const {
+    vector<Record> result;
+    int fieldIdx = getFieldIndex(fieldName);
+    if (fieldIdx == -1) {
+        errorMsg = "Unknown field '" + fieldName + "'.";
+        return result;
+    }
+
+    string canonical = toLower(schema[fieldIdx].name);
+    Index* idx = indexManager.getIndex(canonical);
+    AVLIndex* avl = dynamic_cast<AVLIndex*>(idx);
+    if (avl != nullptr) {
+        cout << "  [Search method: AVL index " << (getMax ? "max" : "min")
+             << " lookup on '" << schema[fieldIdx].name << "']\n";
+        vector<int> rows = getMax ? avl->getMax() : avl->getMin();
+        for (int i = 0; i < (int)rows.size(); i++) {
+            if (rows[i] >= 0 && rows[i] < (int)records.size()) {
+                result.push_back(records[rows[i]]);
+            }
+        }
+        return result;
+    }
+
+    cout << "  [Search method: Full table scan]\n";
+    if (records.empty()) return result;
+
+    bool numeric = schema[fieldIdx].isNumeric;
+    int bestIdx = 0;
+    for (int i = 1; i < (int)records.size(); i++) {
+        bool isBetter = false;
+        if (numeric) {
+            double bestNum = 0, currNum = 0;
+            parseNumber(records[bestIdx].values[fieldIdx], bestNum);
+            parseNumber(records[i].values[fieldIdx], currNum);
+            isBetter = getMax ? (currNum > bestNum) : (currNum < bestNum);
+        } else {
+            string bestStr = toLower(records[bestIdx].values[fieldIdx]);
+            string currStr = toLower(records[i].values[fieldIdx]);
+            isBetter = getMax ? (currStr > bestStr) : (currStr < bestStr);
+        }
+        if (isBetter) bestIdx = i;
+    }
+
+    string targetVal = records[bestIdx].values[fieldIdx];
+    for (int i = 0; i < (int)records.size(); i++) {
+        if (matchesCondition(records[i], fieldIdx, "=", targetVal)) {
+            result.push_back(records[i]);
+        }
+    }
+    return result;
 }

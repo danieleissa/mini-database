@@ -1,6 +1,7 @@
 #ifndef DATABASE_H
 #define DATABASE_H
 
+#include "IndexManager.h"
 #include <string>
 #include <vector>
 
@@ -28,6 +29,10 @@ private:
     bool parseNumber(string s, double& outVal) const;
     vector<string> splitLine(string line, char delim) const;
     int findRecordIndexById(string id) const;
+
+    IndexManager indexManager;
+    string normalizeKey(int fieldIdx, const string& rawVal) const;
+    void rebuildAllIndexes();
 
 public:
     Database();
@@ -71,6 +76,12 @@ public:
 
     // F8: Print records in a clean, aligned console table
     void printRecordsTable(const vector<Record>& list) const;
+
+    bool createIndex(string fieldName, string kind, string& message);
+    bool dropIndex(string fieldName, string& message);
+    void printIndexesStatus() const;
+    bool inspectIndex(string fieldName, string& errorMsg) const;
+    vector<Record> queryMinMax(string fieldName, bool getMax, string& errorMsg) const;
 };
 
 #endif

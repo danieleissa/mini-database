@@ -5,6 +5,8 @@
 #include <vector>
 #include "Index.h"
 #include "HashIndex.h"
+#include "AVL/AVLIndex.h"
+
 
 struct IndexEntry
 {

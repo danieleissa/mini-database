@@ -1,5 +1,4 @@
 #include "IndexManager.h"
-#include "AVL/AVLindex.h"
 
 IndexManager::IndexManager()
 {

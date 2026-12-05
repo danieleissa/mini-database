@@ -3,7 +3,6 @@
 */
 
 #include "AVLTree.h"
-#include <algorithm>
 #include <cstdlib>
 #include <iostream>
 
@@ -50,7 +49,9 @@ int AVLTree::getBalance(AVLNode* n) const {
 
 void AVLTree::updateHeight(AVLNode* n) {
     if (n != nullptr) {
-        n->height = 1 + max(nodeHeight(n->left), nodeHeight(n->right));
+        int lh = nodeHeight(n->left);
+        int rh = nodeHeight(n->right);
+        n->height = 1 + (lh > rh ? lh : rh);
     }
 }
 
