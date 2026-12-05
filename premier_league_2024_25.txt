@@ -1,0 +1,316 @@
+1|Ben White|Arsenal|DF|26|0
+2|Bukayo Saka|Arsenal|FW|22|6
+3|David Raya|Arsenal|GK|28|0
+4|Declan Rice|Arsenal|MF|25|4
+5|Ethan Nwaneri|Arsenal|MF|17|4
+6|Gabriel Jesus|Arsenal|FW|27|3
+7|Gabriel Magalhães|Arsenal|DF|26|3
+8|Gabriel Martinelli|Arsenal|FW|23|8
+9|Jakub Kiwior|Arsenal|DF|24|1
+10|Jorginho|Arsenal|MF|32|0
+11|Jurriën Timber|Arsenal|DF|23|1
+12|Kai Havertz|Arsenal|FW|25|9
+13|Kieran Tierney|Arsenal|DF|27|1
+14|Leandro Trossard|Arsenal|FW|29|8
+15|Martin Ødegaard|Arsenal|MF|25|3
+16|Mikel Merino|Arsenal|MF|28|7
+17|Myles Lewis-Skelly|Arsenal|MF|17|1
+18|Nathan Butler-Oyedeji|Arsenal|FW|21|0
+19|Oleksandr Zinchenko|Arsenal|DF|27|0
+20|Raheem Sterling|Arsenal|FW|29|0
+21|Reiss Nelson|Arsenal|FW|24|0
+22|Riccardo Calafiori|Arsenal|DF|22|2
+23|Takehiro Tomiyasu|Arsenal|DF|25|0
+24|Thomas Partey|Arsenal|MF|31|4
+25|William Saliba|Arsenal|DF|23|2
+26|Amadou Onana|Aston Villa|MF|22|3
+27|Andrés García|Aston Villa|DF|21|0
+28|Axel Disasi|Aston Villa|DF|26|0
+29|Boubacar Kamara|Aston Villa|MF|24|1
+30|Diego Carlos|Aston Villa|DF|31|0
+31|Donyell Malen|Aston Villa|FW|25|3
+32|Emiliano Buendía|Aston Villa|MF|27|0
+33|Emiliano Martínez|Aston Villa|GK|31|0
+34|Ezri Konsa|Aston Villa|DF|26|2
+35|Ian Maatsen|Aston Villa|DF|22|1
+36|Jacob Ramsey|Aston Villa|MF|23|1
+37|Jaden Philogene|Aston Villa|FW|22|0
+38|Jhon Durán|Aston Villa|FW|20|7
+39|John McGinn|Aston Villa|MF|29|1
+40|Kosta Nedeljkovic|Aston Villa|DF|18|0
+41|Lamare Bogarde|Aston Villa|DF|20|0
+42|Leon Bailey|Aston Villa|MF|26|1
+43|Lucas Digne|Aston Villa|DF|31|0
+44|Marco Asensio|Aston Villa|FW|28|3
+45|Marcus Rashford|Aston Villa|FW|26|2
+46|Matty Cash|Aston Villa|DF|26|1
+47|Morgan Rogers|Aston Villa|FW|22|8
+48|Ollie Watkins|Aston Villa|FW|28|16
+49|Pau Torres|Aston Villa|DF|27|0
+50|Robin Olsen|Aston Villa|GK|34|0
+51|Ross Barkley|Aston Villa|MF|30|3
+52|Tyrone Mings|Aston Villa|DF|31|0
+53|Youri Tielemans|Aston Villa|MF|27|3
+54|Adam Smith|Bournemouth|DF|33|0
+55|Alex Scott|Bournemouth|MF|20|0
+56|Antoine Semenyo|Bournemouth|FW|24|11
+57|Ben Winterburn|Bournemouth|MF|19|0
+58|Dango Ouattara|Bournemouth|FW|22|7
+59|Daniel Jebbison|Bournemouth|FW|20|1
+60|David Brooks|Bournemouth|MF|27|2
+61|Dean Huijsen|Bournemouth|DF|19|3
+62|Enes Ünal|Bournemouth|FW|27|2
+63|Evanilson|Bournemouth|FW|24|10
+64|Illia Zabarnyi|Bournemouth|DF|21|0
+65|James Hill|Bournemouth|DF|22|0
+66|Julián Araujo|Bournemouth|DF|22|0
+67|Julio Soler|Bournemouth|DF|19|0
+68|Justin Kluivert|Bournemouth|FW|25|12
+69|Kepa Arrizabalaga|Bournemouth|GK|29|0
+70|Lewis Cook|Bournemouth|MF|27|1
+71|Luis Sinisterra|Bournemouth|FW|25|1
+72|Marcos Senesi|Bournemouth|DF|27|0
+73|Marcus Tavernier|Bournemouth|MF|25|3
+74|Mark Travers|Bournemouth|GK|25|0
+75|Max Aarons|Bournemouth|DF|24|0
+76|Milos Kerkez|Bournemouth|DF|20|2
+77|Neto|Bournemouth|GK|35|0
+78|Philip Billing|Bournemouth|MF|28|0
+79|Remy Rees-Dottin|Bournemouth|FW|18|0
+80|Ryan Christie|Bournemouth|MF|29|2
+81|Tyler Adams|Bournemouth|MF|25|0
+82|Zain Silcott-Duberry|Bournemouth|FW|19|0
+83|Ben Mee|Brentford|DF|34|0
+84|Bryan Mbeumo|Brentford|MF|24|20
+85|Christian Nørgaard|Brentford|MF|30|5
+86|Ethan Pinnock|Brentford|DF|31|2
+87|Fábio Carvalho|Brentford|MF|21|2
+88|Frank Onyeka|Brentford|MF|26|0
+89|Gustavo Nunes|Brentford|FW|18|0
+90|Hákon Valdimarsson|Brentford|GK|22|0
+91|Igor Thiago|Brentford|FW|23|0
+92|Jayden Meghoma|Brentford|DF|18|0
+93|Keane Lewis-Potter|Brentford|FW|23|1
+94|Kevin Schade|Brentford|MF|22|11
+95|Kim Ji-Soo|Brentford|DF|19|0
+96|Kristoffer Ajer|Brentford|DF|26|0
+97|Mads Roerslev|Brentford|DF|25|0
+98|Mark Flekken|Brentford|GK|31|0
+99|Mathias Jensen|Brentford|MF|28|0
+100|Michael Kayode|Brentford|DF|20|0
+101|Mikkel Damsgaard|Brentford|MF|24|2
+102|Nathan Collins|Brentford|DF|23|2
+103|Paris Maghoma|Brentford|MF|23|0
+104|Rico Henry|Brentford|DF|27|0
+105|Ryan Trevitt|Brentford|MF|21|0
+106|Sepp van den Berg|Brentford|DF|22|0
+107|Vitaly Janelt|Brentford|MF|26|1
+108|Yehor Yarmoliuk|Brentford|MF|20|0
+109|Yoane Wissa|Brentford|MF|27|19
+110|Yunus Konak|Brentford|MF|18|0
+111|Adam Webster|Brighton and Hove Albion|DF|29|0
+112|Bart Verbruggen|Brighton and Hove Albion|GK|21|0
+113|Billy Gilmour|Brighton and Hove Albion|MF|23|0
+114|Brajan Gruda|Brighton and Hove Albion|MF|20|1
+115|Carlos Baleba|Brighton and Hove Albion|MF|20|3
+116|Danny Welbeck|Brighton and Hove Albion|FW|33|10
+117|Diego Gómez|Brighton and Hove Albion|MF|21|1
+118|Eiran Cashin|Brighton and Hove Albion|DF|22|0
+119|Evan Ferguson|Brighton and Hove Albion|FW|19|1
+120|Ferdi Kadıoğlu|Brighton and Hove Albion|MF|24|1
+121|Georginio Rutter|Brighton and Hove Albion|FW|22|5
+122|Harry Howell|Brighton and Hove Albion|FW|16|0
+123|Igor Julio|Brighton and Hove Albion|DF|26|0
+124|Jack Hinshelwood|Brighton and Hove Albion|MF|19|5
+125|Jakub Moder|Brighton and Hove Albion|MF|25|0
+126|James Milner|Brighton and Hove Albion|MF|38|0
+127|Jan Paul van Hecke|Brighton and Hove Albion|DF|24|1
+128|Jason Steele|Brighton and Hove Albion|GK|33|0
+129|Jeremy Sarmiento|Brighton and Hove Albion|MF|22|0
+130|João Pedro|Brighton and Hove Albion|FW|22|10
+131|Joël Veltman|Brighton and Hove Albion|DF|32|0
+132|Julio Enciso|Brighton and Hove Albion|MF|20|0
+133|Kaoru Mitoma|Brighton and Hove Albion|MF|27|10
+134|Lewis Dunk|Brighton and Hove Albion|DF|32|0
+135|Mats Wieffer|Brighton and Hove Albion|MF|24|1
+136|Matt O'Riley|Brighton and Hove Albion|MF|23|2
+137|Pervis Estupiñán|Brighton and Hove Albion|DF|26|1
+138|Simon Adingra|Brighton and Hove Albion|FW|22|2
+139|Solly March|Brighton and Hove Albion|MF|30|0
+140|Tariq Lamptey|Brighton and Hove Albion|DF|23|2
+141|Yankuba Minteh|Brighton and Hove Albion|FW|20|6
+142|Yasin Ayari|Brighton and Hove Albion|MF|20|2
+143|Axel Disasi|Chelsea|DF|26|1
+144|Benoît Badiashile|Chelsea|DF|23|0
+145|Christopher Nkunku|Chelsea|FW|26|3
+146|Cole Palmer|Chelsea|MF|22|15
+147|Enzo Fernández|Chelsea|MF|23|6
+148|Filip Jörgensen|Chelsea|GK|22|0
+149|Jadon Sancho|Chelsea|FW|24|3
+150|João Félix|Chelsea|FW|24|1
+151|Josh Acheampong|Chelsea|DF|18|0
+152|Kiernan Dewsbury-Hall|Chelsea|MF|25|0
+153|Levi Colwill|Chelsea|DF|21|2
+154|Malo Gusto|Chelsea|DF|21|0
+155|Marc Cucurella|Chelsea|DF|26|5
+156|Marc Guiu|Chelsea|FW|18|0
+157|Mathis Amougou|Chelsea|MF|18|0
+158|Moisés Caicedo|Chelsea|MF|22|1
+159|Mykhailo Mudryk|Chelsea|MF|23|0
+160|Nicolas Jackson|Chelsea|FW|23|10
+161|Noni Madueke|Chelsea|FW|22|7
+162|Pedro Neto|Chelsea|FW|24|4
+163|Reece James|Chelsea|DF|24|1
+164|Renato Veiga|Chelsea|DF|21|0
+165|Robert Sánchez|Chelsea|GK|26|0
+166|Roméo Lavia|Chelsea|MF|20|0
+167|Shumaira Mheuka|Chelsea|FW|16|0
+168|Tosin Adarabioyo|Chelsea|DF|26|1
+169|Trevoh Chalobah|Chelsea|DF|25|0
+170|Tyrique George|Chelsea|FW|18|1
+171|Wesley Fofana|Chelsea|DF|23|0
+172|Adam Wharton|Crystal Palace|MF|20|0
+173|Asher Agbinone|Crystal Palace|FW|18|0
+174|Ben Chilwell|Crystal Palace|DF|27|1
+175|Caleb Kporha|Crystal Palace|DF|18|0
+176|Chadi Riad|Crystal Palace|DF|21|0
+177|Cheick Doucouré|Crystal Palace|MF|24|0
+178|Chris Richards|Crystal Palace|DF|24|1
+179|Daichi Kamada|Crystal Palace|MF|27|0
+180|Daniel Muñoz|Crystal Palace|DF|28|4
+181|Dean Henderson|Crystal Palace|GK|27|0
+182|Eberechi Eze|Crystal Palace|MF|26|8
+183|Eddie Nketiah|Crystal Palace|FW|25|3
+184|Ismaïla Sarr|Crystal Palace|FW|26|8
+185|Jean-Philippe Mateta|Crystal Palace|FW|27|14
+186|Jefferson Lerma|Crystal Palace|MF|29|0
+187|Jeffrey Schlupp|Crystal Palace|MF|31|0
+188|Joachim Andersen|Crystal Palace|DF|28|0
+189|Joel Ward|Crystal Palace|DF|34|0
+190|Jordan Ayew|Crystal Palace|FW|32|0
+191|Justin Devenny|Crystal Palace|MF|20|1
+192|Marc Guéhi|Crystal Palace|DF|24|3
+193|Matheus França|Crystal Palace|FW|20|1
+194|Maxence Lacroix|Crystal Palace|DF|24|1
+195|Nathaniel Clyne|Crystal Palace|DF|33|0
+196|Odsonne Édouard|Crystal Palace|FW|26|0
+197|Romain Esse|Crystal Palace|MF|19|1
+198|Trevoh Chalobah|Crystal Palace|DF|25|3
+199|Tyrick Mitchell|Crystal Palace|DF|24|0
+200|Will Hughes|Crystal Palace|MF|29|0
+201|Abdoulaye Doucouré|Everton|MF|31|3
+202|Armando Broja|Everton|FW|22|0
+203|Ashley Young|Everton|DF|39|1
+204|Beto|Everton|FW|26|8
+205|Charly Alcaraz|Everton|MF|21|2
+206|Dominic Calvert-Lewin|Everton|FW|27|3
+207|Dwight McNeil|Everton|FW|24|4
+208|Harrison Armstrong|Everton|MF|17|0
+209|Idrissa Gueye|Everton|MF|34|0
+210|Iliman Ndiaye|Everton|FW|24|9
+211|Jack Harrison|Everton|FW|27|1
+212|Jake O'Brien|Everton|DF|23|2
+213|James Garner|Everton|MF|23|0
+214|James Tarkowski|Everton|DF|31|1
+215|Jarrad Branthwaite|Everton|DF|22|0
+216|Jesper Lindstrøm|Everton|MF|24|0
+217|Jordan Pickford|Everton|GK|30|0
+218|Mason Holgate|Everton|DF|27|0
+219|Michael Keane|Everton|DF|31|3
+220|Nathan Patterson|Everton|DF|22|0
+221|Orel Mangala|Everton|MF|26|1
+222|Roman Dixon|Everton|DF|19|0
+223|Séamus Coleman|Everton|DF|35|0
+224|Tim Iroegbunam|Everton|MF|21|0
+225|Vitalii Mykolenko|Everton|DF|25|1
+226|Youssef Chermiti|Everton|FW|20|0
+227|Adama Traoré|Fulham|FW|28|2
+228|Alex Iwobi|Fulham|FW|28|9
+229|Andreas Pereira|Fulham|MF|28|2
+230|Antonee Robinson|Fulham|DF|26|0
+231|Bernd Leno|Fulham|GK|32|0
+232|Calvin Bassey|Fulham|DF|24|1
+233|Carlos Vinícius|Fulham|FW|29|0
+234|Emile Smith Rowe|Fulham|MF|24|6
+235|Harrison Reed|Fulham|MF|29|0
+236|Harry Wilson|Fulham|MF|27|6
+237|Issa Diop|Fulham|DF|27|0
+238|Jay Stansfield|Fulham|FW|21|0
+239|Joachim Andersen|Fulham|DF|28|0
+240|Jorge Cuenca|Fulham|DF|24|0
+241|Josh King|Fulham|MF|17|0
+242|Kenny Tete|Fulham|DF|28|0
+243|Martial Godo|Fulham|FW|21|0
+244|Raúl Jiménez|Fulham|FW|33|12
+245|Reiss Nelson|Fulham|FW|24|1
+246|Rodrigo Muniz|Fulham|FW|23|8
+247|Ryan Sessegnon|Fulham|MF|24|4
+248|Sander Berge|Fulham|MF|26|0
+249|Sasa Lukic|Fulham|MF|27|0
+250|Timothy Castagne|Fulham|DF|28|0
+251|Tom Cairney|Fulham|MF|33|2
+252|Willian|Fulham|FW|35|0
+253|Alex Palmer|Ipswich Town|GK|27|0
+254|Ali Al-Hamadi|Ipswich Town|FW|22|0
+255|Arijanet Muric|Ipswich Town|GK|25|0
+256|Axel Tuanzebe|Ipswich Town|DF|26|0
+257|Ben Godfrey|Ipswich Town|DF|26|0
+258|Ben Johnson|Ipswich Town|DF|24|1
+259|Cameron Burgess|Ipswich Town|DF|28|0
+260|Chiedozie Ogbene|Ipswich Town|FW|27|0
+261|Christian Walton|Ipswich Town|GK|28|0
+262|Conor Chaplin|Ipswich Town|FW|27|1
+263|Conor Townsend|Ipswich Town|DF|31|0
+264|Dara O'Shea|Ipswich Town|DF|25|0
+265|George Edmundson|Ipswich Town|DF|26|0
+266|George Hirst|Ipswich Town|FW|25|3
+267|Harry Clarke|Ipswich Town|DF|23|0
+268|Jack Clarke|Ipswich Town|FW|23|0
+269|Jack Taylor|Ipswich Town|MF|26|1
+270|Jacob Greaves|Ipswich Town|DF|23|1
+271|Jaden Philogene|Ipswich Town|FW|22|2
+272|Jens Cajuste|Ipswich Town|MF|24|1
+273|Julio Enciso|Ipswich Town|MF|20|2
+274|Kalvin Phillips|Ipswich Town|MF|28|0
+275|Leif Davis|Ipswich Town|DF|24|1
+276|Liam Delap|Ipswich Town|FW|21|12
+277|Luke Woolfenden|Ipswich Town|DF|25|0
+278|Marcus Harness|Ipswich Town|MF|28|0
+279|Massimo Luongo|Ipswich Town|MF|31|0
+280|Nathan Broadhead|Ipswich Town|FW|26|2
+281|Omari Hutchinson|Ipswich Town|FW|20|3
+282|Sam Morsy|Ipswich Town|MF|32|1
+283|Sam Szmodics|Ipswich Town|MF|28|4
+284|Wes Burns|Ipswich Town|FW|29|0
+285|Abdul Fatawu Issahaku|Leicester City|FW|20|0
+286|Bilal El Khannouss|Leicester City|MF|20|2
+287|Bobby De Cordova-Reid|Leicester City|FW|31|1
+288|Boubakary Soumaré|Leicester City|MF|25|0
+289|Caleb Okoli|Leicester City|DF|23|1
+290|Conor Coady|Leicester City|DF|31|1
+291|Danny Ward|Leicester City|GK|31|0
+292|Facundo Buonanotte|Leicester City|MF|19|5
+293|Hamza Choudhury|Leicester City|MF|26|0
+294|Harry Winks|Leicester City|MF|28|0
+295|Jake Evans|Leicester City|FW|16|0
+296|Jakub Stolarczyk|Leicester City|GK|23|0
+297|James Justin|Leicester City|DF|26|2
+298|Jamie Vardy|Leicester City|FW|37|9
+299|Jannik Vestergaard|Leicester City|DF|31|0
+300|Jeremy Monga|Leicester City|MF|15|0
+301|Jordan Ayew|Leicester City|FW|32|5
+302|Kasey McAteer|Leicester City|MF|22|1
+303|Luke Thomas|Leicester City|DF|23|0
+304|Mads Hermansen|Leicester City|GK|24|0
+305|Michael Golding|Leicester City|MF|18|0
+306|Odsonne Édouard|Leicester City|FW|26|0
+307|Olabade Aluko|Leicester City|DF|17|0
+308|Oliver Skipp|Leicester City|MF|23|0
+309|Patson Daka|Leicester City|FW|25|1
+310|Ricardo Pereira|Leicester City|DF|30|0
+311|Stephy Mavididi|Leicester City|FW|26|4
+312|Victor Kristiansen|Leicester City|DF|21|0
+313|Wilfred Ndidi|Leicester City|MF|27|0
+314|Will Alves|Leicester City|MF|19|0
+315|Wout Faes|Leicester City|DF|26|1
+316|Woyo Coulibaly|Leicester City|DF|25|0
