@@ -1,4 +1,4 @@
-#include "database.h"
+#include "Database.h"
 
 #include <algorithm>
 #include <cctype>
@@ -127,22 +127,46 @@ bool Database::loadFromFile(string filename, string& errorMsg) {
         delimiter = ',';
     }
 
-    vector<string> colNames = splitLine(headerLine, delimiter);
-    if ((int)colNames.size() < 2) {
-        errorMsg = "Header must have at least 2 columns (first column must be unique ID).";
+    vector<string> firstParts = splitLine(headerLine, delimiter);
+    if ((int)firstParts.size() < 2) {
+        errorMsg = "File must have at least 2 columns (first column must be unique ID).";
         return false;
     }
 
-    for (int i = 0; i < (int)colNames.size(); i++) {
-        FieldInfo f;
-        f.name = colNames[i];
-        f.isNumeric = false; // Will be detected from the first data row
-        schema.push_back(f);
+    // Check if the first line is a data row (starts with numeric ID) or a header row
+    double firstIdCheck = 0;
+    bool hasHeader = !parseNumber(firstParts[0], firstIdCheck);
+
+    if (hasHeader) {
+        for (int i = 0; i < (int)firstParts.size(); i++) {
+            FieldInfo f;
+            f.name = firstParts[i];
+            f.isNumeric = false;
+            schema.push_back(f);
+        }
+    } else {
+        // No header row: assign clean default field names (6-field football dataset or generic)
+        string defaults6[6] = {"id", "name", "club", "position", "age", "goals"};
+        for (int i = 0; i < (int)firstParts.size(); i++) {
+            FieldInfo f;
+            if ((int)firstParts.size() == 6) {
+                f.name = defaults6[i];
+            } else {
+                f.name = (i == 0) ? "id" : ("field" + to_string(i + 1));
+            }
+            f.isNumeric = false;
+            schema.push_back(f);
+        }
     }
 
     string line;
     bool firstRow = true;
-    while (getline(inFile, line)) {
+    bool processFirstLineAsData = !hasHeader;
+    while (processFirstLineAsData || getline(inFile, line)) {
+        if (processFirstLineAsData) {
+            line = headerLine;
+            processFirstLineAsData = false;
+        }
         if (!line.empty() && line.back() == '\r') {
             line.pop_back();
         }
@@ -430,7 +454,7 @@ vector<Record> Database::queryRange(string fieldName, double minVal, double maxV
     return result;
 }
 
-// F7: All records sorted by a field (ascending or descending) using simple selection/merge-style sort
+// F7: All records sorted by a field (ascending or descending) using simple insertion sort
 vector<Record> Database::querySorted(string fieldName, bool ascending, string& errorMsg) const {
     vector<Record> result = records;
     int fieldIdx = getFieldIndex(fieldName);
