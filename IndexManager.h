@@ -18,7 +18,7 @@ public:
     IndexManager();
     ~IndexManager();
 
-    bool createIndex(const std::string &field, const std::string &kind);
+    bool createIndex(const std::string &field, const std::string &kind, bool numeric = false);
     bool removeIndex(const std::string &field);
     bool hasIndex(const std::string &field) const;
     Index *getIndex(const std::string &field) const;

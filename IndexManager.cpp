@@ -1,4 +1,5 @@
 #include "IndexManager.h"
+#include "AVL/AVLindex.h"
 
 IndexManager::IndexManager()
 {
@@ -24,7 +25,7 @@ int IndexManager::findEntry(const std::string &field) const
     return -1;
 }
 
-bool IndexManager::createIndex(const std::string &field, const std::string &kind)
+bool IndexManager::createIndex(const std::string &field, const std::string &kind, bool numeric)
 {
     if (findEntry(field) != -1)
     {
@@ -34,6 +35,10 @@ bool IndexManager::createIndex(const std::string &field, const std::string &kind
     if (kind == "hash")
     {
         newIndex = new HashIndex();
+    }
+    if (kind == "avl")
+    {
+        newIndex = new AVLIndex(numeric);
     }
     if (newIndex == nullptr)
     {
