@@ -180,8 +180,8 @@ At the prompt, press **Enter** to load the default dataset (`premier_league_2024
 
 ## Team Members
 
-* **Member 1:** \[Name 1\] — \[AUC ID 1\]
+* **Member 1:** Adham Khater - 900252954
 
-* **Member 2:** \[Name 2\] — \[AUC ID 2\]
+* **Member 2:** Daniel Hakim — 900262801
 
-* **Member 3:** \[Name 3\] — \[AUC ID 3\]
+* **Member 3:** Daniel Alber — 900263185
